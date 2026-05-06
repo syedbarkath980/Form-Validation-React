@@ -1,18 +1,8 @@
-const PasswordInput = ({ password, setPassword }) => {
+const PasswordInput = () => {
   return (
     <>
       <label htmlFor="forPassword">Password: </label>
-      <input
-        value={password}
-        type="password"
-        id="forPassword"
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <span className="validation-message">
-        {password.length > 7
-          ? ""
-          : "Password must be at least 8 characters long."}
-      </span>
+      <input type="password" id="forPassword" />
     </>
   );
 };

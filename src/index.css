@@ -1,17 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
 
 :root {
-  --bg-1: #fff6df;
-  --bg-2: #ffd8b1;
-  --card: rgba(255, 255, 255, 0.78);
-  --card-border: rgba(214, 120, 56, 0.26);
-  --text-main: #3b1f10;
-  --text-soft: #7b4a2f;
-  --accent: #c75b1f;
-  --accent-2: #9f3f0d;
-  --focus: rgba(199, 91, 31, 0.28);
-  --shadow: 0 24px 50px rgba(109, 52, 22, 0.2);
-  --error-text: #ba2a11;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --border: #d1d5db;
+  --text: #111827;
+  --muted: #4b5563;
+  --accent: #4f46e5;
+  --focus: rgba(79, 70, 229, 0.2);
+  --error: #b42318;
+  --shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
 }
 
 * {
@@ -21,75 +19,78 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  color: var(--text-main);
-  background:
-    radial-gradient(circle at 10% 10%, #ffeec7 0%, transparent 35%),
-    radial-gradient(circle at 86% 15%, #ffc89a 0%, transparent 38%),
-    linear-gradient(140deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
 }
 
 #root {
   min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 14px;
 }
 
 .landing {
-  width: min(620px, 90vw);
-  margin: 24px auto;
-  padding: 22px 20px 24px;
-  /* border-radius: 24px; */
-  border: 1px solid var(--card-border);
-  background: var(--card);
-  backdrop-filter: blur(8px);
+  width: min(720px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
   box-shadow: var(--shadow);
-  animation: lift-in 520ms ease-out;
 }
 
 .landing h1 {
-  margin: 2px 0 14px;
+  margin: 0 0 20px;
   text-align: center;
-  font-family: "Space Grotesk", "Segoe UI", sans-serif;
-  font-size: clamp(1.35rem, 3.2vw, 1.9rem);
+  font-size: clamp(1.4rem, 2.9vw, 1.8rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--accent-2);
+  letter-spacing: 0.01em;
+  color: var(--text);
 }
 
 form {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.35;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  display: grid;
+  gap: 18px;
 }
 
-form br {
-  display: none;
+.form-section {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
 }
 
-form p {
-  margin: 10px 0 6px;
-  padding-bottom: 5px;
-  border-bottom: 1px dashed rgba(177, 95, 44, 0.35);
-  font-family: "Space Grotesk", "Segoe UI", sans-serif;
-  font-size: 0.92rem;
+.section-title {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--accent-2);
+  color: #374151;
 }
 
-label {
-  display: inline-block;
-  width: 148px;
-  margin-bottom: 10px;
-  font-weight: 600;
-  color: var(--text-soft);
+.field-block {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 6px;
 }
 
-label:has(+ input[type="radio"]),
-label:has(+ input[type="checkbox"]),
-input[type="checkbox"] + label,
-input[type="radio"] + label {
+.field-block label {
   width: auto;
-  margin-right: 12px;
+  margin: 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field-block .validation-message {
+  margin: 0;
+  grid-column: 2;
 }
 
 input[type="text"],
@@ -97,20 +98,19 @@ input[type="password"],
 input[type="email"],
 input[type="number"],
 select {
-  width: calc(100% - 160px);
-  min-height: 36px;
-  margin: 0 0 10px;
-  padding: 7px 10px;
-  border: 1px solid rgba(148, 82, 45, 0.38);
-  border-radius: 11px;
+  width: 100%;
+  min-height: 38px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   outline: none;
-  background: rgba(255, 255, 255, 0.9);
-  color: #4b2814;
+  background: #fff;
+  color: var(--text);
   font: inherit;
   transition:
-    border-color 140ms ease,
-    box-shadow 140ms ease,
-    transform 140ms ease;
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 input[type="text"]:focus,
@@ -120,12 +120,26 @@ input[type="number"]:focus,
 select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 4px var(--focus);
-  transform: translateY(-1px);
+}
+
+input[type="text"]:hover,
+input[type="password"]:hover,
+input[type="email"]:hover,
+input[type="number"]:hover,
+select:hover {
+  border-color: #b8c0cc;
+}
+
+.choice-block p {
+  margin: 0 0 6px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: #374151;
 }
 
 input[type="checkbox"],
 input[type="radio"] {
-  margin: 0 8px 6px 0;
+  margin: 0 6px 0 0;
   accent-color: var(--accent);
   transform: translateY(1px);
 }
@@ -136,40 +150,52 @@ input#forterms\&conditions {
 
 .inline-items {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   align-items: center;
-  margin-left: 148px; /* align with inputs that come after labels */
-  margin-right: 36px; /* more horizontal space between preference groups */
-  margin-bottom: 12px; /* vertical spacing between preference sections */
+  margin: 0;
 }
 
 .inline-items label {
   width: auto;
   margin-bottom: 0;
+  margin-right: 12px;
+  color: var(--text);
 }
 
 .section-inline {
   display: inline-block;
-  margin-right: 8px;
-  vertical-align: middle;
+  margin-right: 0;
+  margin-bottom: 6px;
   font-weight: 700;
+  color: #374151;
 }
 
 .section-inline + .inline-items {
   margin-left: 0;
 }
 
+.terms-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.terms-row label {
+  width: auto;
+  margin: 0;
+  color: var(--text);
+}
+
 .validation-message {
   display: block;
-  /* No top margin — only left, right and bottom allowed */
-  margin: 0 0 6px 148px;
+  margin: 0;
   padding: 0;
-  color: var(--error-text);
-  font-size: 0.62rem;
+  color: var(--error);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.08;
-  opacity: 0.95;
+  line-height: 1.2;
 }
 
 .validation-message:empty {
@@ -177,33 +203,48 @@ input#forterms\&conditions {
 }
 
 input#forterms\&conditions + label + .validation-message {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
-/* When validation message sits inside an inline group (skills/terms), align under group without left offset */
 .inline-items > .validation-message,
 .inline-items .validation-message {
   margin-left: 0;
   margin-right: 0;
 }
 
+.genderRadio {
+  display: inline-block;
+  margin-right: 14px;
+}
+
 @media (max-width: 760px) {
+  #root {
+    padding: 12px;
+  }
+
   .landing {
-    width: min(94vw, 560px);
-    margin: 14px auto;
-    padding: 18px 14px 20px;
-    border-radius: 18px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 8px;
   }
 
   .landing h1 {
-    margin-bottom: 12px;
-    letter-spacing: 0.1em;
+    margin-bottom: 14px;
   }
 
-  label {
-    display: block;
-    width: auto;
-    margin: 0 0 5px;
+  .form-section {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .field-block {
+    grid-template-columns: 1fr;
+    row-gap: 5px;
+  }
+
+  .field-block .validation-message {
+    grid-column: 1;
   }
 
   input[type="text"],
@@ -212,25 +253,13 @@ input#forterms\&conditions + label + .validation-message {
   input[type="number"],
   select {
     width: 100%;
-    margin-bottom: 8px;
   }
 
-  form p {
-    margin-top: 10px;
+  .inline-items {
+    gap: 8px 10px;
   }
 
   .validation-message {
-    margin: 0 0 6px;
-  }
-}
-
-@keyframes lift-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    margin: 0 0 8px;
   }
 }

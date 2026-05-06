@@ -10,64 +10,57 @@ import {
   SkillsInput,
 } from "./index";
 
-import { useState } from "react";
-
 const App = () => {
-  const [password, setPassword] = useState("");
-  const [termsconditions, setTermsconditions] = useState(false);
-
   return (
     <div className="landing">
       <h1>SIGN-UP</h1>
       <form action="/">
-        <NameInput />
-        <br />
-        <br />
-        <EmailInput />
-        <br />
-        <br />
-        <PasswordInput password={password} setPassword={setPassword} />
-        <br />
-        <br />
-        <ConfirmPasswordInput password={password} setPassword={setPassword} />
-        <br />
-        <br />
-        <br />
+        <section className="form-section">
+          <h2 className="section-title">Basic Info</h2>
+          <div className="field-block">
+            <NameInput />
+          </div>
+          <div className="field-block">
+            <EmailInput />
+          </div>
+          <div className="field-block">
+            <PasswordInput />
+          </div>
+          <div className="field-block">
+            <ConfirmPasswordInput />
+          </div>
+        </section>
 
-        <p>Additonal Info:-</p>
-        <br />
-        <PhoneNumberInput />
-        <br />
-        <br />
-        <AgeInput />
-        <br />
-        <br />
-        <GenderInput />
-        <br />
-        <br />
-        <br />
+        <section className="form-section">
+          <h2 className="section-title">Additional Info</h2>
+          <div className="field-block">
+            <PhoneNumberInput />
+          </div>
+          <div className="field-block">
+            <AgeInput />
+          </div>
+        </section>
 
-        <SkillsInput />
-        <br />
-        <br />
-        <br />
-        <CountryInput />
-        <br />
-        <br />
-        <br />
-        <div className="inline-items">
-          <input
-            type="checkbox"
-            id="forterms&conditions"
-            value={termsconditions}
-            onClick={(e) => setTermsconditions(e.target.value)}
-          />
-          <label htmlFor="forterms&conditions">Terms and Conditions</label>
-          <span className="validation-message">
-            {termsconditions ? "" : "You must accept the Terms and Conditions."}
-          </span>
-        </div>
-        {/* Not working when unchecked */}
+        <section className="form-section">
+          <h2 className="section-title">Preferences</h2>
+          <div className="choice-block">
+            <GenderInput />
+          </div>
+          <div className="choice-block">
+            <SkillsInput />
+          </div>
+        </section>
+
+        <section className="form-section">
+          <h2 className="section-title">Other</h2>
+          <div className="field-block">
+            <CountryInput />
+          </div>
+          <div className="terms-row">
+            <input type="checkbox" id="forterms&conditions" />
+            <label htmlFor="forterms&conditions">Terms and Conditions</label>
+          </div>
+        </section>
       </form>
     </div>
   );
